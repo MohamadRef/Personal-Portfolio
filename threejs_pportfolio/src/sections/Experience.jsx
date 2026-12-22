@@ -67,7 +67,7 @@ const Experience = () => {
                                     <p className="text-sm leading-relaxed text-white-700 transition ease-in-out duration-500 group-hover:text-white">{title}</p>
                                 </div>
 
-                                <p className={`timeline-date ${isLeft ? 'md:col-start-3 md:text-left' : 'md:col-start-1 md:text-right'}`}>
+                                <p className={`timeline-date ${isLeft ? 'md:col-start-3 md:justify-start' : 'md:col-start-1 md:justify-end'}`}>
                                     {duration}
                                 </p>
                             </div>

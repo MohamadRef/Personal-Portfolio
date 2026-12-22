@@ -187,6 +187,6 @@ export const workExperiences = [
         pos: 'Student Leader',
         duration: 'Sep 2024',
         title: 'Welcomed new Computing Science students, led Frosh activities, and helped students connect with the SFU computing science community.',
-        icon: '/assets/github.svg',
+        icon: '/assets/sfu.png',
     },
 ];
