@@ -148,6 +148,12 @@ export const workExperiences = [
         duration: 'Sep 2026 - Present · Expected Apr 2027',
         title: 'Automated Bluetooth Low Energy (BLE) digital-key pairing across three vehicle architectures and scaled iOS and Android validation to 500 unattended CI runs. Built a Python TCP relay to restore hardware-in-the-loop bench connectivity on macOS runners and analyzed CI failures to separate infrastructure issues from product defects.',
         icon: '/assets/rv-tech-logo.jpg',
+        details: [
+            'Automated daily BLE digital-key pairing on hardware-in-the-loop benches across three vehicle architectures.',
+            'Scaled iOS and Android key-pairing validation from zero to 500 unattended CI runs.',
+            'Built a Python TCP relay to restore HIL bench connectivity on macOS CI runners when OS network extensions blocked it.',
+            'Created a log-parsing classifier for 500 CI runs and found that 73% of failures came from infrastructure rather than product defects.',
+        ],
     },
     {
         id: 2,
@@ -156,6 +162,11 @@ export const workExperiences = [
         duration: 'Jan 2025 - Dec 2025',
         title: 'Organized hands-on workshops, peer-led coding labs, and technical seminars with multidisciplinary teams. Directed collaborative events and community projects built with Google developer tools.',
         icon: '/assets/gdsc.jpeg',
+        details: [
+            'Organized hands-on workshops, peer-led coding labs, and technical seminars to help members build practical skills.',
+            'Worked with multidisciplinary teams to plan and run collaborative events.',
+            'Directed community projects using Google developer tools to address real-world problems.',
+        ],
     },
     {
         id: 3,
@@ -164,6 +175,12 @@ export const workExperiences = [
         duration: 'May 2024 - Aug 2024',
         title: 'Refactored a 20,000+ line Python, Java, and C++ codebase, reducing duplication by 35%. Increased test coverage by 40%, reduced production bugs by 20%, and improved team productivity by 25% with Python automation.',
         icon: '/assets/Altaknia.svg',
+        details: [
+            'Refactored a 20,000+ line Python, Java, and C++ codebase, reducing duplicated code by 35% and improving modularity.',
+            'Added unit, integration, and manual tests, increasing test coverage by 40% and reducing production bugs by 20%.',
+            'Implemented REST API CRUD operations, improving efficiency by 30% and reducing data retrieval delays by 15%.',
+            'Automated routine development tasks with Python scripts, increasing team productivity by 25%.',
+        ],
     },
     {
         id: 4,
@@ -172,6 +189,11 @@ export const workExperiences = [
         duration: 'Oct 2024 - Dec 2024',
         title: 'Helped organize and support hackathon activities, answered participant questions, troubleshot issues, and supported teams through a collaborative event experience.',
         icon: '/assets/sfu_surge.jpeg',
+        details: [
+            'Helped coordinate and support hackathon activities throughout the event.',
+            'Answered participant questions and troubleshot issues as they came up.',
+            'Supported teams so they could stay engaged and work through the event smoothly.',
+        ],
     },
     {
         id: 5,
@@ -180,6 +202,11 @@ export const workExperiences = [
         duration: 'Oct 2024',
         title: 'Mentored hackathon teams as they brainstormed, troubleshot technical problems, and refined projects. Also supported event coordination to keep participants engaged.',
         icon: '/assets/sfu.png',
+        details: [
+            'Mentored hackathon teams as they brainstormed ideas and refined their projects.',
+            'Helped teams troubleshoot technical problems during development.',
+            'Supported event coordination and participant engagement.',
+        ],
     },
     {
         id: 6,
@@ -188,5 +215,10 @@ export const workExperiences = [
         duration: 'Sep 2024',
         title: 'Welcomed new Computing Science students, led Frosh activities, and helped students connect with the SFU computing science community.',
         icon: '/assets/sfu.png',
+        details: [
+            'Welcomed incoming Computing Science students to the SFU community.',
+            'Led Frosh activities and helped new students connect with peers.',
+            'Supported community-building within SFU Computing Science.',
+        ],
     },
 ];

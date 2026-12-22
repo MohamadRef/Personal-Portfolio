@@ -133,7 +133,15 @@ const Experience = () => {
                         </div>
                         <div className="border-t border-white/10 pt-5">
                             <h5 className="mb-3 text-sm font-semibold uppercase tracking-wide text-white-600">Experience details</h5>
-                            <p className="leading-relaxed text-white-800">{selectedExperience.title}</p>
+                            {selectedExperience.details?.length ? (
+                                <ul className="space-y-3 pl-5 text-white-800">
+                                    {selectedExperience.details.map((detail) => (
+                                        <li key={detail} className="list-disc leading-relaxed">{detail}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="leading-relaxed text-white-800">{selectedExperience.title}</p>
+                            )}
                         </div>
                     </div>
                 </div>
