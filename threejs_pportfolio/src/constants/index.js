@@ -85,6 +85,43 @@ export const myProjects = [
             { id: 3, name: 'REST APIs' },
         ],
     },
+    {
+        title: 'Robot Simulation Project',
+        desc: 'An interactive robot grid simulation that demonstrates robot movement, direction changes, and grid-based logic.',
+        subdesc:
+            'Developed with C and Python, this project explores dynamic memory allocation, modular design, movement handling, and clear documentation.',
+        href: 'https://www.youtube.com/watch?v=zfAb95tJvZQ',
+        texture: '/textures/project/project1.mp4',
+        logo: '/assets/Robot.png',
+        logoStyle: {
+            backgroundColor: '#2A1816',
+            border: '0.2px solid #36201D',
+            boxShadow: '0px 0px 60px 0px #AA3C304D',
+        },
+        spotlight: '/assets/spotlight1.png',
+        tags: [
+            { id: 1, name: 'C' },
+            { id: 2, name: 'Python' },
+        ],
+    },
+    {
+        title: 'My Turtle Art',
+        desc: 'An interactive Python Turtle project that turns code into geometric designs and creative patterns.',
+        subdesc:
+            'Built with Python’s Turtle module, this project combines visual creativity with programming logic to generate patterns from simple instructions.',
+        href: 'https://www.youtube.com/watch?v=PuOVqP_cjkE',
+        texture: '/textures/project/project4.mp4',
+        logo: '/assets/Turtle.png',
+        logoStyle: {
+            backgroundColor: '#0E1F38',
+            border: '0.2px solid #0E2D58',
+            boxShadow: '0px 0px 60px 0px #2F67B64D',
+        },
+        spotlight: '/assets/spotlight4.png',
+        tags: [
+            { id: 1, name: 'Python' },
+        ],
+    },
 ];
 
 export const calculateSizes = (isSmall, isMobile, isTablet) => {
@@ -105,7 +142,7 @@ export const workExperiences = [
         pos: 'Software Engineer Intern',
         duration: 'Sep 2026 - Present · Expected Apr 2027',
         title: 'Automated Bluetooth Low Energy (BLE) digital-key pairing across three vehicle architectures and scaled iOS and Android validation to 500 unattended CI runs. Built a Python TCP relay to restore hardware-in-the-loop bench connectivity on macOS runners and analyzed CI failures to separate infrastructure issues from product defects.',
-        icon: null,
+        icon: '/assets/rv-tech-logo.jpg',
     },
     {
         id: 2,
@@ -122,5 +159,29 @@ export const workExperiences = [
         duration: 'May 2024 - Aug 2024',
         title: 'Refactored a 20,000+ line Python, Java, and C++ codebase, reducing duplication by 35%. Increased test coverage by 40%, reduced production bugs by 20%, and improved team productivity by 25% with Python automation.',
         icon: '/assets/Altaknia.svg',
+    },
+    {
+        id: 4,
+        name: 'SFU Surge Hackathon',
+        pos: 'Volunteer',
+        duration: 'Oct 2024 - Dec 2024',
+        title: 'Helped organize and support hackathon activities, answered participant questions, troubleshot issues, and supported teams through a collaborative event experience.',
+        icon: '/assets/sfu_surge.jpeg',
+    },
+    {
+        id: 5,
+        name: 'Fall Hack - SFU',
+        pos: 'Mentor and Volunteer',
+        duration: 'Oct 2024',
+        title: 'Mentored hackathon teams as they brainstormed, troubleshot technical problems, and refined projects. Also supported event coordination to keep participants engaged.',
+        icon: '/assets/sfu.png',
+    },
+    {
+        id: 6,
+        name: 'Computer Science Student Society',
+        pos: 'Student Leader',
+        duration: 'Sep 2024',
+        title: 'Welcomed new Computing Science students, led Frosh activities, and helped students connect with the SFU computing science community.',
+        icon: '/assets/github.svg',
     },
 ];

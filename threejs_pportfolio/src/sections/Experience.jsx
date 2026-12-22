@@ -12,7 +12,7 @@ const Experience = () => {
                         {workExperiences.map(({ id, name, pos, icon, duration, title }) => (
                             <div key={id} className="work-content_container group">
                                 <div className="flex flex-col h-full justify-start items-center py-2">
-                                    <div className="work-content_logo" aria-hidden="true">
+                                    <div className={`work-content_logo ${id === 1 ? 'work-content_logo_wide' : ''}`} aria-hidden="true">
                                         {icon ? <img src={icon} alt="" className="w-full h-full object-contain" /> : <span className="text-sm font-bold text-white">RV</span>}
                                     </div>
                                     <div className="work-content_bar"></div>
