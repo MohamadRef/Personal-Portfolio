@@ -62,10 +62,10 @@ const About = () => {
                             </div>
                             <div>
                                 <p className="grid-headtext">
-                                    Based in Burnaby, BC
+                                    Based in Burnaby, BC and Saudi Arabia
                                 </p>
                                 <p className="grid-subtext">
-                                    I'm based in Burnaby, British Columbia, and open to remote collaboration.
+                                    Available for remote collaboration across time zones.
                                 </p>
                             </div>
                         </div>
