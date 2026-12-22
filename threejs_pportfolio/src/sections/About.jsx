@@ -114,7 +114,7 @@ const About = () => {
                     <div className="grid-container">
                         <p className="grid-headtext">Education</p>
                         <p className="text-white text-lg font-semibold">Simon Fraser University</p>
-                        <p className="grid-subtext">Bachelor of Science in Computing Science · Expected December 2027</p>
+                        <p className="grid-subtext">Bachelor of Science in Computing Science · Expected May 2028</p>
                         <p className="grid-subtext">Relevant coursework: Machine Learning, Introduction to AI, Distributed Systems, Operating Systems, Database Systems, and Algorithms.</p>
                     </div>
                 </div>
