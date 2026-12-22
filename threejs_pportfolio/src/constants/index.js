@@ -11,11 +11,16 @@ export const navLinks = [
     },
     {
         id: 3,
+        name: 'Experience',
+        href: '#experience',
+    },
+    {
+        id: 4,
         name: 'Projects',
         href: '#projects',
     },
     {
-        id: 4,
+        id: 5,
         name: 'Contact',
         href: '#contact',
     },
