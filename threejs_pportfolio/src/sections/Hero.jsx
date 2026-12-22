@@ -17,20 +17,20 @@ const Hero = () => {
     const isSmall = useMediaQuery({maxWidth: 440});
     const isTablet = useMediaQuery({minWidth: 768, maxWidth: 1024});
 
-    const sizes = calculateSizes(isMobile, isSmall, isTablet);
+    const sizes = calculateSizes(isSmall, isMobile, isTablet);
 
     return (
         <section id="home" className="min-h-screen w-full flex flex-col relative">
             <div className="w-full mx-auto flex flex-col sm:mt-36 mt-20 c-space gap-3">
                 <p className="sm:text-3xl text-2xl font-medium text-white text-center font-generalsans">
-                    Hi, I am Mohamad <span className="waving-hand">👋</span>
+                    Hi, I'm Mohamad Refaai <span className="waving-hand">👋</span>
                 </p>
                 <p className="hero_tag text-gray_gradient text-center">
-                    Crafting Intuitive Experiences
+                    Building reliable software and thoughtful experiences
                 </p>
             </div>
             <div className="w-full h-full absolute inset-0">
-                <Canvas className="w-full h-full">
+                <Canvas className="w-full h-full" dpr={isSmall ? 1 : [1, 1.5]}>
                     <Suspense fallback={<CanvasLoader />}>
                         <PerspectiveCamera makeDefault position={[0, 0, 20]} />
                         <HeroCamera>
@@ -53,8 +53,8 @@ const Hero = () => {
             </div>
 
             <div className="absolute bottom-7 left-0 right-0 w-full z-10 c-space">
-                <a href="#about" className="w-fit">
-                    <Button name="Let's work together" isBeam containerClass="sm:w-fit w-full sm:min-w-96" />
+                <a href="#projects" className="w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+                    <Button name="Explore my work" isBeam containerClass="sm:w-fit w-full sm:min-w-96" />
                 </a>
             </div>
         </section>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { navLinks } from "../constants/index.js";
 
-const NavItems = () => {
+const NavItems = ({ onNavigate }) => {
     const handleScroll = (href) => {
         const sectionId = href.replace('#', '');
         const section = document.getElementById(sectionId);
@@ -20,6 +20,7 @@ const NavItems = () => {
                         onClick={(e) => {
                             e.preventDefault();
                             handleScroll(href);
+                            onNavigate?.();
                         }}
                     >
                         {name}
@@ -39,17 +40,17 @@ const Navbar = () => {
             <div className="max-w-7xl mx-auto">
                 <div className="flex justify-between items-center py-5 mx-auto c-space">
                     {/* Logo */}
-                    <a href="/" className="text-neutral-400 font-bold text-xl hover:text-white transition-colors">
+                    <a href="#home" className="text-neutral-400 font-bold text-xl hover:text-white transition-colors">
                         Mohamad
                     </a>
 
                     {/* Mobile Menu Button */}
-                    <button onClick={toggleMenu} className="text-neutral-400 hover:text-white focus:outline-none sm:hidden flex" aria-label="Toggle menu">
+                    <button onClick={toggleMenu} className="text-neutral-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:hidden flex" aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isOpen} aria-controls={isOpen ? 'mobile-navigation' : undefined}>
                         <img src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"} alt={isOpen ? "Close menu" : "Open menu"} className="w-6 h-6" />
                     </button>
 
                     {/* Desktop Navigation */}
-                    <nav className="sm:flex hidden">
+                    <nav aria-label="Main navigation" className="sm:flex hidden">
                         <NavItems />
                     </nav>
                 </div>
@@ -57,9 +58,9 @@ const Navbar = () => {
 
             {/* Mobile Navigation Sidebar */}
             {isOpen && (
-                <div className="nave-sidebar max-h-screen sm:hidden">
-                    <nav className="p-5">
-                        <NavItems />
+                <div id="mobile-navigation" className="nav-sidebar max-h-screen sm:hidden">
+                    <nav aria-label="Mobile navigation" className="p-5">
+                        <NavItems onNavigate={() => setIsOpen(false)} />
                     </nav>
                 </div>
             )}

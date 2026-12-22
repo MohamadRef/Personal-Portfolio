@@ -3,14 +3,11 @@ import React from 'react'
 const Footer = () => {
     return (
         <footer className="c-space pt-7 pb-3 border-t border-black-300 flex justify-between items-center flex-wrap gap-5">
-            <div className="text-white-500 flex gap-2">
-                <a href="#contact" className="hover:text-white transition-colors">
-                    Terms & Conditions
+            <div className="text-white-500 flex flex-col gap-1">
+                <a href="mailto:mobos7wla@gmail.com" className="hover:text-white transition-colors">
+                    Get in touch
                 </a>
-                <p>|</p>
-                <a href="#contact" className="hover:text-white transition-colors">
-                    Privacy Policy
-                </a>
+                <span>Burnaby, BC</span>
             </div>
 
             <div className="flex gap-3">
@@ -34,7 +31,7 @@ const Footer = () => {
             </div>
 
             <p className="text-white-500">
-                © 2026 Mohamad. All rights reserved.
+                © {new Date().getFullYear()} Mohamad Refaai
             </p>
         </footer>
     );

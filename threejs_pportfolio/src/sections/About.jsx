@@ -4,13 +4,16 @@ import { useState } from "react";
 
 const About = () => {
     const [hasCopied, setHasCopied] = useState(false);
+    const email = 'mobos7wla@gmail.com';
 
-    const handleCopy = () => {
-        navigator.clipboard.writeText('mobos7wla@gmail.com');
-        setHasCopied(true);
-        setTimeout(() => {
-            setHasCopied(false); // Reset back to false after 2 seconds
-        }, 2000);
+    const handleCopy = async () => {
+        try {
+            await navigator.clipboard.writeText(email);
+            setHasCopied(true);
+            window.setTimeout(() => setHasCopied(false), 2000);
+        } catch {
+            window.location.href = `mailto:${email}`;
+        }
     };
 
     return (
@@ -18,12 +21,12 @@ const About = () => {
             <div className="grid xl:grid-cols-3 xl:grid-rows-3 md:grid-cols-2 grid-cols-1 gap-5 h-full">
                 <div className="col-span-1 xl:row-span-3">
                     <div className="grid-container">
-                        <img src="/assets/Myphoto.png" alt="grid-1"
+                        <img src="/assets/Myphoto.png" alt="Mohamad Refaai"
                              className="w-full sm:h-[276px] h-fit object-contain" />
                         <div>
                             <p className="grid-headtext">Hi, I'm Mohamad</p>
                             <p className="grid-subtext">
-                                With almost 2 years in full-stack development, I've sharpened my skills in building intuitive UIs and efficient backends. I excel at blending creativity and tech through 3D websites and data-driven projects.
+                                I'm a Computer Science student at Simon Fraser University and a software engineer intern at RV Tech. I enjoy building reliable systems, useful tools, and polished web experiences.
                             </p>
                         </div>
                     </div>
@@ -31,12 +34,12 @@ const About = () => {
 
                 <div className="col-span-1 xl:row-span-3">
                     <div className="grid-container">
-                        <img src="/assets/CSS.png" alt="grid-2"
+                        <img src="/assets/CSS.png" alt="Technology illustration"
                              className="w-full sm:h-[276px] h-fit object-contain" />
                         <div>
-                            <p className="grid-headtext">Tech Stack</p>
+                            <p className="grid-headtext">Tools I use</p>
                             <p className="grid-subtext">
-                                I specialize in Python, HTML, CSS, and C, with a strong focus on C++ development.
+                                Java, Python, TypeScript, JavaScript, C++, SQL, React, Spring Boot, PostgreSQL, AWS, Docker, and GitHub Actions.
                             </p>
                         </div>
                     </div>
@@ -47,8 +50,8 @@ const About = () => {
                         <div className="flex-grow flex flex-col items-center">
                             <div className="rounded-3xl w-full sm:h-[326px] h-fit flex justify-center items-center">
                                 <Globe
-                                    height={326}
-                                    width={326}
+                                    height={280}
+                                    width={280}
                                     backgroundColor="rgba(0,0,0,0)"
                                     backgroundImageOpacity={0.5}
                                     showAtmosphere
@@ -59,19 +62,19 @@ const About = () => {
                             </div>
                             <div>
                                 <p className="grid-headtext">
-                                    I work remotely across various time zones.
+                                    Based in Burnaby, BC
                                 </p>
                                 <p className="grid-subtext">
-                                    I'm primarily located in Vancouver, with remote work available.
+                                    I'm based in Burnaby, British Columbia, and open to remote collaboration.
                                 </p>
                             </div>
                         </div>
 
                         <div className="mt-10">
-                            <a href="#contact">
+                            <a href="#contact" className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
                                 <Button name="Contact Me" isBeam containerClass="w-full mt-10" />
-                                </a>
-                                </div>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -80,9 +83,9 @@ const About = () => {
                         <img src="/assets/grid3.png" alt="grid-3"
                              className="w-full sm:h-[266px] h-fit object-contain" />
                         <div>
-                            <p className="grid-headtext">My passion for coding</p>
+                            <p className="grid-headtext">Systems, data, and AI</p>
                             <p className="grid-subtext">
-                                I have a deep passion for problem-solving and building innovative solutions through code. Coding is not just my profession, but a driving force behind everything I do.
+                                I like solving problems across the stack, from distributed services and optimization models to AI-powered tools and interactive interfaces.
                             </p>
                         </div>
                     </div>
@@ -94,11 +97,25 @@ const About = () => {
                              className="w-full md:h-[126px] sm:h-[276px] h-fit object-cover sm:object-top" />
                         <div className="space-y-2">
                             <p className="grid-subtext text-center">Contact me</p>
-                            <div className="copy-container" onClick={handleCopy}>
-                                <img src={hasCopied ? '/assets/tick.svg' : '/assets/copy.svg'} alt="copy" />
-                                <p className="lg:text-2xl md:text-xl font-medium text-gray_gradient text-white">mobos7wla@gmail.com</p>
-                            </div>
+                            <button
+                                type="button"
+                                className="copy-container"
+                                onClick={handleCopy}
+                                aria-label={hasCopied ? 'Email copied' : `Copy ${email}`}
+                            >
+                                <img src={hasCopied ? '/assets/tick.svg' : '/assets/copy.svg'} alt="" aria-hidden="true" />
+                                <span className="lg:text-2xl md:text-xl font-medium text-gray_gradient text-white">{email}</span>
+                            </button>
                         </div>
+                    </div>
+                </div>
+
+                <div className="xl:col-span-2 xl:row-span-2">
+                    <div className="grid-container">
+                        <p className="grid-headtext">Education</p>
+                        <p className="text-white text-lg font-semibold">Simon Fraser University</p>
+                        <p className="grid-subtext">Bachelor of Science in Computing Science · Expected December 2027</p>
+                        <p className="grid-subtext">Relevant coursework: Machine Learning, Introduction to AI, Distributed Systems, Operating Systems, Database Systems, and Algorithms.</p>
                     </div>
                 </div>
 

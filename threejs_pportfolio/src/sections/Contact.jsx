@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser';
 const Contact = () => {
     const formRef = useRef();
     const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState('');
     const [form, setForm] = useState({
         name: '',
         email: '',
@@ -17,6 +18,7 @@ const Contact = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
+        setStatus('');
     
         try {
             await emailjs.send(
@@ -26,7 +28,7 @@ const Contact = () => {
                     from_name: form.name,
                     to_name: 'Mohamad',
                     from_email: form.email,
-                    to_email: 'mobos7wlatt@gmail.com',
+                    to_email: 'mobos7wla@gmail.com',
                     message: form.message,
                 },
                 {
@@ -35,7 +37,7 @@ const Contact = () => {
             );
     
             setLoading(false);
-            alert('Your message has been sent!');
+            setStatus('Thanks, your message has been sent.');
     
             setForm({
                 name: '',
@@ -45,19 +47,20 @@ const Contact = () => {
         } catch (error) {
             console.error('EMAILJS ERROR:', error);
             setLoading(false);
-            alert(`Something went wrong: ${error?.text || error?.message || 'Check console'}`);
+            setStatus('Your message could not be sent right now. Please email me directly instead.');
         }
     };
 
     return (
         <section id="contact" className="c-space my-20">
             <div className="relative min-h-screen flex items-center justify-center flex-col">
-                <img src="/assets/terminal.png" alt="terminal background" className="absolute inset-0 h-screen object-cover" />
+                <img src="/assets/terminal.png" alt="" aria-hidden="true" className="absolute inset-0 h-screen w-full object-cover" />
                 <div className="contact-container">
                     <h3 className="head-text">Let's talk</h3>
                     <p className="text-lg text-white-600 mt-3">
-                        Whether you're starting a new project or enhancing an existing one, I’m here to assist you every step of the way.
+                        Have a project in mind or want to connect? Send me a note and I’ll get back to you.
                     </p>
+                    <a className="contact-email" href="mailto:mobos7wla@gmail.com">mobos7wla@gmail.com</a>
                     <form ref={formRef} onSubmit={handleSubmit} className="mt-12 flex flex-col space-y-7">
                         <label className="space-y-3">
                             <span className="field-label">Full Name</span>
@@ -99,6 +102,7 @@ const Contact = () => {
                             {loading ? 'Sending...' : 'Send Message'}
                             <img src="/assets/arrow-up.png" alt="arrow-up" className="field-btn_arrow" />
                         </button>
+                        <p className="text-sm text-white-600" aria-live="polite" role="status">{status}</p>
                     </form>
                 </div>
             </div>
